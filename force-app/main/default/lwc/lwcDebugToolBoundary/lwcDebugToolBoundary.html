@@ -1,0 +1,29 @@
+<template>
+    <template lwc:if={ctor}>
+        <lwc:component lwc:is={ctor}></lwc:component>
+        <template for:each={channelStates} for:item="ch" for:index="index">
+            <lightning-card title={ch.name} key={ch.name}>
+                <lightning-button
+                    label="publish"
+                    data-index={index}
+                    onclick={handlePublish}>
+                </lightning-button>
+                <lightning-textarea
+                    label="payload"
+                    value={ch.payload}
+                    data-index={index}
+                    onchange={handleChange}>
+                </lightning-textarea>
+                <lightning-textarea
+                    label="logs"
+                    value={ch.logs}
+                    data-index={index}>
+                </lightning-textarea>
+            </lightning-card>
+        </template>
+        <lightning-textarea
+            label="Error"
+            value={errorMessage}>
+        </lightning-textarea>
+    </template>
+</template>

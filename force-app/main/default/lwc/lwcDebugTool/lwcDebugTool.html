@@ -1,0 +1,31 @@
+<template>
+    <lightning-card title="デバッグツール">
+    <lightning-textarea
+        label="Setup Error"
+        value={errorMessage}>
+    </lightning-textarea>
+
+    <lightning-accordion class="example-accordion" active-section-name={sectionName}>
+        <template for:each={lwcObj} for:item="lwcItem" for:index="index">
+            <lightning-accordion-section key={lwcItem.name} name={lwcItem.name} label={lwcItem.name}>
+                <template if:true={lwcItem.isModal}>
+                    <div style="margin-bottom:1rem;">
+                        <lightning-button label="open" data-key={lwcItem.name} onclick={openModal}></lightning-button>
+                        <lightning-textarea label=argument value={lwcItem.argument} data-key={lwcItem.name} onchange={onChange}></lightning-textarea>
+                        <lightning-textarea label=payload value={lwcItem.payload} data-key={lwcItem.name}></lightning-textarea>
+                        <lightning-textarea label=error value={lwcItem.error} data-key={lwcItem.name}></lightning-textarea>
+                    </div>
+                </template>
+                <template if:false={lwcItem.isModal}>
+                    <c-lwc-debug-tool-boundary
+                        name={lwcItem.name}
+                        ctor={lwcItem.ctor}
+                        channels={lwcItem.channels}
+                        >
+                    </c-lwc-debug-tool-boundary>
+                </template>
+            </lightning-accordion-section>
+        </template>
+    </lightning-accordion>
+    </lightning-card>
+</template>
